@@ -1,4 +1,5 @@
 import Shogi.Example
+import Shogi.Formations.CaptureFree
 import Shogi.Replay
 
 namespace Shogi

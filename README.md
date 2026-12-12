@@ -1,5 +1,7 @@
 # What is the value of standard shogi?
 
+**Four of your own moves suffice to build a one-move defense against every rearrangement of the remaining material.** With cooperative play, either side can reach such a formation. Three moves cannot suffice. If both players avoid captures during setup, [the minimum rises to six](CaptureFreeDefense.md). The [one-move defense study](OneMoveDefense.md) also determines the fewest friendly pieces needed to rule out an immediate checkmate at each of the 81 king squares under this safety requirement.
+
 **The initial value remains open in both models.** This project gives two precise questions about the normal 9 × 9 start and verifies structural results in Lean 4. In particular, **unlimited replays with seats reversed preserve the value of the first board** when replays reset the game and infinite play is neutral. This holds even when each player's strategy can use the full history of previous rounds.
 
 The models separate the board rules from tournament scheduling, technical failures and clocks. They use the [Japan Shogi Association rules](https://www.shogi.or.jp/match/taikyoku_rules/) (JSA) and the Japanese text of the [36th World Computer Shogi Championship rules](https://www.computer-shogi.org/wcsc36/rule.pdf) (WCSC36).
@@ -59,6 +61,8 @@ Three check blocks lose for Sente. Replacing the first by the quiet block gives 
 
 | Result | Statement and proof |
 | --- | --- |
+| Four-turn defense | [Formations.lean](Shogi/Formations.lean) proves `four_turns_suffice`. For either seat in either rule profile there is a reachable position whose friendly pieces protect the king against all completions and any single enemy move. |
+| Capture-free defense | [CaptureFree.lean](Shogi/Formations/CaptureFree.lean) proves `six_turns_suffice`, including empty hands after every ply of the setup. [CaptureFreeSearch.lean](CaptureFreeSearch.lean) checks the mating completions in the computational lower bound. |
 | Exact enumeration | [Enumeration.lean](Shogi/Enumeration.lean) proves `continuation_iff` and `continuations_unique`. Every action accepted by `play?` appears exactly once, with the right successor. |
 | Conservation | [Material.lean](Shogi/Material.lean) proves `play_invariants`. Each accepted action switches the turn and preserves the total of board and hand pieces. |
 | Finite horizons | [Horizon.lean](Shogi/Horizon.lean) proves `live_below_horizon` and `root_stable`. Adding any extra search depth beyond the given horizon yields exactly the same tree. |
@@ -80,6 +84,7 @@ The sole Lean dependency is [Lean 4.36.0 and its bundled Lake](https://github.co
 ```sh
 lake build
 lake env lean Tests.lean
+lake env lean --run CaptureFreeSearch.lean
 ```
 
 On Windows, [Verify.ps1](Verify.ps1) supports Windows PowerShell 5.1 or PowerShell 7. It installs the pinned toolchain if the [elan toolchain manager](https://github.com/leanprover/elan) is on PATH, checks the active version, builds the proofs and runs the tests.

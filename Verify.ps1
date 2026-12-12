@@ -16,6 +16,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'The Lean library did not build.' }
     & lake env lean Tests.lean
     if ($LASTEXITCODE -ne 0) { throw 'The shogi regression tests failed.' }
+    & lake env lean --run CaptureFreeSearch.lean
+    if ($LASTEXITCODE -ne 0) { throw 'The capture-free setup enumeration failed.' }
 }
 finally {
     Pop-Location
