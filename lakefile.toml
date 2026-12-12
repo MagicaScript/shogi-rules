@@ -1,0 +1,6 @@
+name = "shogi_rules"
+version = "0.1.0"
+defaultTargets = ["Shogi"]
+
+[[lean_lib]]
+name = "Shogi"

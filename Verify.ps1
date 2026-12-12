@@ -1,0 +1,22 @@
+#Requires -Version 5.1
+$ErrorActionPreference = 'Stop'
+Push-Location -LiteralPath $PSScriptRoot
+try {
+    $toolchain = (Get-Content -LiteralPath 'lean-toolchain' -Raw).Trim()
+    $version = $toolchain.Split(':')[-1].TrimStart('v')
+    if (Get-Command elan -ErrorAction SilentlyContinue) {
+        & elan toolchain install $toolchain
+        if ($LASTEXITCODE -ne 0) { throw 'The pinned Lean toolchain could not be installed.' }
+    }
+    $installed = & lean --version
+    if ($LASTEXITCODE -ne 0 -or !$installed.Contains("version $version,")) {
+        throw "Install $toolchain or run with elan on PATH."
+    }
+    & lake build
+    if ($LASTEXITCODE -ne 0) { throw 'The Lean library did not build.' }
+    & lake env lean Tests.lean
+    if ($LASTEXITCODE -ne 0) { throw 'The shogi regression tests failed.' }
+}
+finally {
+    Pop-Location
+}
