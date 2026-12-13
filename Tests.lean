@@ -113,3 +113,7 @@ private def inCheck := fixture .sente [
 #print axioms Shogi.Formations.Plan.respond
 #print axioms Shogi.Formations.four_turns_suffice
 #print axioms Shogi.Formations.CaptureFree.six_turns_suffice
+#print axioms Shogi.Corner.five_files
+#print axioms Shogi.Corner.two_board_replies
+#print axioms Shogi.Corner.Three.two_checks_then_any
+#print axioms Shogi.Corner.Three.combined_replies

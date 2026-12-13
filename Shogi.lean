@@ -1,5 +1,7 @@
 import Shogi.Example
 import Shogi.Formations.CaptureFree
+import Shogi.Formations.Corner
+import Shogi.Formations.Corner.Checks
 import Shogi.Replay
 
 namespace Shogi

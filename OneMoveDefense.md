@@ -10,7 +10,7 @@ Without the opening constraint there is an exact answer for all 81 king squares 
 
 $$1+d+\mathbf{1}_{\{\text{edge square with an on-board enemy knight source}\}}.$$
 
-In particular the home rank needs five pieces in a corner and seven elsewhere. On that rank the same minimum guarantees a reply even to a nonchecking move.
+In particular the home rank needs five pieces in a corner and seven elsewhere. On that rank the same minimum guarantees a reply even to a nonchecking move. The [classification for all enemy moves](ReplyMinimum.md) shows exactly where this stronger requirement costs extra pieces.
 
 ## Rules and quantifiers
 

@@ -18,6 +18,14 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'The shogi regression tests failed.' }
     & lake env lean --run CaptureFreeSearch.lean
     if ($LASTEXITCODE -ne 0) { throw 'The capture-free setup enumeration failed.' }
+    & lake env lean --run ColumnSearch.lean
+    if ($LASTEXITCODE -ne 0) { throw 'The middle-rank defense calculation failed.' }
+    & lake env lean --run ProfileAudit.lean
+    if ($LASTEXITCODE -ne 0) { throw 'The blocked layouts or interior mating patterns failed.' }
+    & lake env lean --run CornerMates.lean
+    if ($LASTEXITCODE -ne 0) { throw 'The five-piece corner mating patterns failed.' }
+    & lake env lean --run CheckingWords.lean
+    if ($LASTEXITCODE -ne 0) { throw 'The checking triples failed.' }
 }
 finally {
     Pop-Location
