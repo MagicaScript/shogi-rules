@@ -117,3 +117,4 @@ private def inCheck := fixture .sente [
 #print axioms Shogi.Corner.two_board_replies
 #print axioms Shogi.Corner.Three.two_checks_then_any
 #print axioms Shogi.Corner.Three.combined_replies
+#print axioms Shogi.Corner.Free.three_board_replies

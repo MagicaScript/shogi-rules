@@ -4,7 +4,7 @@
 
 **Six friendly pieces, counting the king, are necessary and sufficient to guarantee two board replies from a home corner.** The same minimum holds if the opponent must give check on both turns and the defender may also drop pieces.
 
-A [single reply](OneMoveDefense.md#home-corner) needs five. A sixth defender gives the first reply a second purpose. It opens a square where another guard can move if the next attack is quiet. A particular assignment of the six defenders also gives [a third reply after two checks](ThreeChecks.md).
+A [single reply](OneMoveDefense.md#home-corner) needs five. A sixth defender gives the first reply a second purpose. It opens a square where another guard can move if the next attack is quiet. A particular assignment of the six defenders gives [a third reply after two checks](ThreeChecks.md) and, with an extended strategy, [three replies against unrestricted attacks](ThreeReplies.md).
 
 ## The question
 

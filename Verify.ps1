@@ -26,6 +26,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'The five-piece corner mating patterns failed.' }
     & lake env lean --run CheckingWords.lean
     if ($LASTEXITCODE -ne 0) { throw 'The checking triples failed.' }
+    & lake env lean --run FourthAttack.lean
+    if ($LASTEXITCODE -ne 0) { throw 'The fourth-attack verification failed.' }
 }
 finally {
     Pop-Location

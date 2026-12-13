@@ -4,7 +4,7 @@
 
 **Six defenders in a home corner guarantee three board replies when the first two attacks give check. The third attack may be any legal move or drop.** Five defenders fail even against two checks. The same six-piece formation has a single strategy that also guarantees [two replies to unrestricted attacks](TwoReplies.md).
 
-For the strategy below, exactly **63 of 64** triples of checking targets can occur. Three initial positions realize all 63. No two initial positions can do so.
+For the strategy below, exactly **63 of 64** triples of checking targets can occur. Three initial positions realize all 63. No two initial positions can do so. The [three-reply theorem](ThreeReplies.md) extends the defense to arbitrary attacks and shows that no six defenders guarantee four replies.
 
 ## The six pieces
 

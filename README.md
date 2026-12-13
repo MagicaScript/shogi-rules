@@ -4,7 +4,7 @@
 
 **Without a setup requirement, five to eleven friendly pieces suffice, depending on the king square.** The [table of exact minima](ReplyMinimum.md) covers all 81 squares. It requires a safe king and an ordinary board reply to every enemy move, including quiet moves and drops. The [earlier formula](OneMoveDefense.md#the-minimum-at-every-king-square) requires replies only to checks. A quiet move can immobilize an otherwise safe defense.
 
-**In a home corner, five defenders guarantee one reply and [six guarantee two](TwoReplies.md).** The opponent arranges the remaining pieces only once. Every attack and reply then changes the same board. A specific six-piece formation guarantees [a third reply](ThreeChecks.md) if both early attacks check. The third attack may be quiet. The same strategy handles both guarantees.
+**In a home corner, [six defenders guarantee exactly three replies](ThreeReplies.md).** The opponent arranges the remaining pieces once. All three attacks may be quiet moves or drops. Against any six-piece specification that keeps its king safe, some arrangement allows mate within four checks, all on one square. The [two-reply proof](TwoReplies.md) allows any permutation of the four major pieces. The [checking strategy](ThreeChecks.md) realizes 63 of 64 target triples from just three initial positions.
 
 **The initial value remains open in both models.** This project gives two precise questions about the normal 9 × 9 start and verifies structural results in Lean 4. In particular, **unlimited replays with seats reversed preserve the value of the first board** when replays reset the game and infinite play is neutral. This holds even when each player's strategy can use the full history of previous rounds.
 
@@ -69,7 +69,8 @@ Three check blocks lose for Sente. Replacing the first by the quiet block gives 
 | Capture-free defense | [CaptureFree.lean](Shogi/Formations/CaptureFree.lean) proves `six_turns_suffice`, including empty hands after every ply of the setup. [CaptureFreeSearch.lean](CaptureFreeSearch.lean) checks the mating completions in the computational lower bound. |
 | Minimum defenses | [ColumnSearch.lean](ColumnSearch.lean) checks the recapture and occupancy bounds for 26 [middle-rank constructions](ReplyMinimum.md), including a separate pin case. [ProfileAudit.lean](ProfileAudit.lean) checks the blocked layouts and interior mating patterns in the lower bounds. Both are executable calculations supporting the written proof. |
 | Two corner replies | [Corner.lean](Shogi/Formations/Corner.lean) proves `two_board_replies` for a king, one promoted knight and four promoted major pieces. [CornerMates.lean](CornerMates.lean) checks the lower-bound attacks on all 28,416 five-piece candidates. |
-| Third corner reply | [Checks.lean](Shogi/Formations/Corner/Checks.lean) proves `two_checks_then_any` and `combined_replies`. [CheckingWords.lean](CheckingWords.lean) realizes all 63 possible checking target triples from three initial completions. |
+| Three checking targets | [Checks.lean](Shogi/Formations/Corner/Checks.lean) proves `two_checks_then_any` and `combined_replies`. [CheckingWords.lean](CheckingWords.lean) realizes all 63 possible checking target triples from three initial completions. |
+| Three unrestricted replies | [Free.lean](Shogi/Formations/Corner/Free.lean) proves `three_board_replies`. [FourthAttack.lean](FourthAttack.lean) verifies 3,230 source plans in the proof that six defenders cannot guarantee a fourth reply. |
 | Exact enumeration | [Enumeration.lean](Shogi/Enumeration.lean) proves `continuation_iff` and `continuations_unique`. Every action accepted by `play?` appears exactly once, with the right successor. |
 | Conservation | [Material.lean](Shogi/Material.lean) proves `play_invariants`. Each accepted action switches the turn and preserves the total of board and hand pieces. |
 | Finite horizons | [Horizon.lean](Shogi/Horizon.lean) proves `live_below_horizon` and `root_stable`. Adding any extra search depth beyond the given horizon yields exactly the same tree. |
@@ -96,6 +97,7 @@ lake env lean --run ColumnSearch.lean
 lake env lean --run ProfileAudit.lean
 lake env lean --run CornerMates.lean
 lake env lean --run CheckingWords.lean
+lake env lean --run FourthAttack.lean
 ```
 
 On Windows, [Verify.ps1](Verify.ps1) supports Windows PowerShell 5.1 or PowerShell 7. It installs the pinned toolchain if the [elan toolchain manager](https://github.com/leanprover/elan) is on PATH, checks the active version, builds the proofs and runs the tests.
